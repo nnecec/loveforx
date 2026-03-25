@@ -1,99 +1,123 @@
 # AGENTS.md
 
-This file provides guidance to Codex (Codex.ai/code) when working with
-code in this repository.
+This file gives Codex working context for the `loveforx` repository.
 
 ## Project Overview
 
-Lovex is a WXT-based browser extension (Chrome) that enhances the X.com
-(Twitter) user experience through page modifiers.
+Lovex is a WXT-based browser extension for X.com/Twitter. The current shipped
+experience is centered on DOM modifiers injected by the content script, plus an
+options page for configuring those modifiers.
 
 ## Tech Stack
 
-- **Framework**: WXT (browser extension framework)
-- **UI**: React 19, shadcn/ui components
-- **Styling**: TailwindCSS 4
-- **State**: browser.storage.local
-- **i18n**: i18next + react-i18next
-- **Build**: Vite
+- **Framework**: WXT
+- **UI**: React 19
+- **Styling**: Tailwind CSS 4 + local shadcn/ui primitives
+- **State**: `browser.storage.local`
+- **Testing**: Vitest + Testing Library
+- **Build**: Vite (through WXT)
 
 ## Commands
 
 ```bash
 # Development
-pnpm dev          # Start dev server with hot reload
-pnpm dev:firefox  # Dev with Firefox
+pnpm dev
+pnpm dev:firefox
 
 # Build
-pnpm build        # Build Chrome extension
+pnpm build
 pnpm build:firefox
-pnpm zip          # Build and create zip
+pnpm zip
+pnpm zip:firefox
 
-# Type check
-pnpm compile      # TypeScript check (noEmit)
+# Quality checks
+pnpm compile
+pnpm test:unit
 ```
+
+## Current Product Surface
+
+- `popup`: lightweight launcher that opens the options page
+- `options`: actual settings UI for toggling modifiers and configuring tweet image export
+- `content script`: registers and runs page modifiers on X/Twitter
+- `background`: currently exposes platform/knowledge sync message handlers for future expansion
+
+The options page already contains `knowledge` and `service` tabs, but they are
+currently placeholder panels rather than fully wired product areas.
 
 ## Architecture
 
-### Extension Entrypoints
+### Entrypoints
 
-- `src/entrypoints/content.tsx` - Content script injected into x.com/twitter.com
-- `src/entrypoints/popup/app.tsx` - Extension popup UI for settings
-- `src/entrypoints/background.ts` - Background script
+- `src/entrypoints/content.tsx`: content script, starts the modifier runner
+- `src/entrypoints/options/app.tsx`: main settings UI
+- `src/entrypoints/popup/app.tsx`: popup with shortcut into options
+- `src/entrypoints/background.ts`: message-based background handlers
 
-### Modifiers System
+### Modifier System
 
-The core feature is a modifier system that enhances X.com pages:
+Core files:
 
-```
+```text
 src/lib/modifiers/
-├── runner.ts      # ModRunner - orchestrates all modifiers
-├── observer.ts   # OptimizedObserver - efficient DOM mutation detection
-├── config.ts     # Storage configuration management
-├── types.ts      # TypeScript interfaces
-├── index.ts      # Barrel exports
-└── mods/         # Individual modifiers
+├── catalog.ts   # registry, defaults, metadata
+├── config.ts    # storage persistence + active-tab notification
+├── observer.ts  # selector observation utilities
+├── runner.ts    # lifecycle orchestration
+├── types.ts     # modifier interfaces
+└── mods/
+    ├── article-outline.tsx
+    ├── auto-expand.ts
     ├── hide-ads.ts
     ├── hide-premium.ts
-    └── auto-expand.ts
+    ├── scroll-to-top.ts
+    ├── sidebar-role-marker.ts
+    └── tweet-image-export.tsx
 ```
 
-### Modifier Interface
+Important implementation details:
 
-Each modifier implements the `PageModifier` interface:
+1. `content.tsx` creates a single `ModRunner`.
+2. `catalog.ts` defines user-facing modifiers and internal always-on modifiers.
+3. `config.getModifiers()` merges stored values with defaults so new modifiers
+   appear automatically.
+4. `ModRunner` initializes enabled modifiers, then creates grouped observers by
+   container selector.
+5. Saving from the options page writes storage and sends `MODIFIERS_UPDATED` to
+   the active tab.
+6. The content script restarts the runner when that message arrives.
 
-- `id`, `name`, `description` - Metadata
-- `selector` - Target CSS selector and optional container
-- `init()` - Called once on startup
-- `destroy()` - Cleanup when disabled
-- `mount(element)` - Called when target element appears
-- `update(element)` - Called on subsequent changes
-- `unmount(element)` - Called when element is removed
+### Tweet Image Export
 
-### How Modifiers Work
+- Modifier id: `tweet-image-export`
+- Runtime logic lives in `src/lib/modifiers/mods/tweet-image-export.tsx`
+- Rendering helpers live under `src/lib/tweet-image/`
+- Options form state is normalized in `src/entrypoints/options/form-values.ts`
+- Snapshot/render behavior is covered by Vitest tests
 
-1. Content script starts via `content.tsx`
-2. ModRunner registers all modifiers
-3. Config loaded from storage, enabled modifiers started
-4. OptimizedObserver watches for DOM mutations
-5. When target elements appear, `mount()` is called
-6. Changes to storage trigger live updates via message passing
+### Platform / Knowledge Modules
 
-### Configuration Flow
+`src/lib/platform/` and `src/lib/knowledge/` are partially implemented support
+modules. They currently back background message handlers and future settings
+areas, but are not yet fully surfaced in the UI.
 
-1. Popup saves config to `browser.storage.local`
-2. Content script receives `MODIFIERS_UPDATED` message
-3. ModRunner restarts with new config
+## Codebase Notes
 
-## UI Components
+- Prefer editing existing modifier files over creating parallel variants.
+- Keep content-script logic lightweight; DOM work should be scoped by container
+  selectors whenever possible.
+- The repo uses `@/` aliases from the generated WXT tsconfig.
+- Shared styling is in `src/assets/global.css`.
+- Local shadcn-style primitives live in `src/components/ui/`; only keep
+  components that are actually referenced by the extension.
 
-Located in `src/components/ui/` - shadcn/ui components:
+## Push-Readiness Checks
 
-- button, card, switch, dialog, input, select, etc.
+Before finishing meaningful changes, run:
 
-## Design Requirements
+```bash
+pnpm compile
+pnpm test:unit
+```
 
-- Responsive design support
-- Dark mode support
-- Use shadcn/ui components where possible
-- Use TailwindCSS for custom styles
+If dependencies changed, make sure `pnpm-lock.yaml` is updated too.
