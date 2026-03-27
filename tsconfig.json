@@ -3,7 +3,8 @@
   "compilerOptions": {
     "allowImportingTsExtensions": true,
     "jsx": "react-jsx",
-    "baseUrl": "./.wxt"
+    "baseUrl": "./.wxt",
+    "ignoreDeprecations": "6.0"
   },
   "include": [
     "src/**/*",

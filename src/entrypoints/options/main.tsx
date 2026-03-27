@@ -2,19 +2,32 @@ import React from 'react'
 import ReactDOM from 'react-dom/client'
 import App from './app'
 import '@/assets/global.css'
+import {
+  APP_SETTINGS_STORAGE_KEY,
+  AppAppearance,
+  appSettings,
+  defaultAppSettings,
+  normalizeAppAppearance,
+} from '@/lib/app-settings'
+import { applyThemeMode, resolveThemeMode } from './theme'
 
 const colorSchemeQuery = window.matchMedia('(prefers-color-scheme: dark)')
+let systemPrefersDark = colorSchemeQuery.matches
+let activeAppearance: AppAppearance = defaultAppSettings.appearance
 
-function applySystemTheme(isDark: boolean) {
-  document.documentElement.classList.toggle('dark', isDark)
-  document.documentElement.style.colorScheme = isDark ? 'dark' : 'light'
+function syncTheme() {
+  applyThemeMode(resolveThemeMode(activeAppearance, systemPrefersDark))
 }
 
-applySystemTheme(colorSchemeQuery.matches)
+function handleColorSchemeChange(event: MediaQueryListEvent) {
+  systemPrefersDark = event.matches
 
-const handleColorSchemeChange = (event: MediaQueryListEvent) => {
-  applySystemTheme(event.matches)
+  if (activeAppearance === 'system') {
+    syncTheme()
+  }
 }
+
+syncTheme()
 
 if (typeof colorSchemeQuery.addEventListener === 'function') {
   colorSchemeQuery.addEventListener('change', handleColorSchemeChange)
@@ -32,9 +45,41 @@ if (typeof colorSchemeQuery.addEventListener === 'function') {
   )
 }
 
+const handleStorageChange: Parameters<typeof browser.storage.onChanged.addListener>[0] = (
+  changes,
+  areaName,
+) => {
+  if (areaName !== 'local') return
+
+  const nextSettings = changes[APP_SETTINGS_STORAGE_KEY]?.newValue
+
+  if (!nextSettings || typeof nextSettings !== 'object') {
+    return
+  }
+
+  activeAppearance = normalizeAppAppearance(
+    (nextSettings as { appearance?: AppAppearance }).appearance,
+  )
+  syncTheme()
+}
+
+browser.storage.onChanged.addListener(handleStorageChange)
+window.addEventListener(
+  'unload',
+  () => browser.storage.onChanged.removeListener(handleStorageChange),
+  { once: true },
+)
+
+async function initializeAppearance() {
+  const storedSettings = await appSettings.get()
+  activeAppearance = storedSettings.appearance
+  syncTheme()
+}
+
+void initializeAppearance()
+
 ReactDOM.createRoot(document.getElementById('root')!).render(
   <React.StrictMode>
     <App />
   </React.StrictMode>,
 )
-

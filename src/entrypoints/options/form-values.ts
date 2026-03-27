@@ -1,3 +1,10 @@
+import {
+  type AppAppearance,
+  defaultAppSettings,
+  normalizeAppAppearance,
+  normalizeAppLanguage,
+  type AppLanguage,
+} from '@/lib/app-settings'
 import { modifierDefinitions } from '@/lib/modifiers/catalog'
 import type { ModifierConfig } from '@/lib/modifiers'
 import type { PlatformState } from '@/lib/platform'
@@ -11,6 +18,8 @@ import {
 } from '@/lib/tweet-image/types'
 
 export interface SettingsFormValues {
+  language: AppLanguage
+  appearance: AppAppearance
   modifiers: Record<string, boolean>
   tweetImage: TweetImageExportOptions
 }
@@ -21,7 +30,11 @@ export interface ServiceFormValues {
   accessToken: string
 }
 
-export function createSettingsFormValues(modifiers: ModifierConfig[]): SettingsFormValues {
+export function createSettingsFormValues(
+  modifiers: ModifierConfig[],
+  language: AppLanguage,
+  appearance: AppAppearance = defaultAppSettings.appearance,
+): SettingsFormValues {
   const modifierMap = Object.fromEntries(
     modifierDefinitions.map(definition => {
       const storedModifier = modifiers.find(item => item.id === definition.id)
@@ -31,6 +44,8 @@ export function createSettingsFormValues(modifiers: ModifierConfig[]): SettingsF
   const tweetImageModifier = modifiers.find(item => item.id === TWEET_IMAGE_EXPORT_MODIFIER_ID)
 
   return {
+    language: normalizeAppLanguage(language),
+    appearance: normalizeAppAppearance(appearance),
     modifiers: modifierMap,
     tweetImage: normalizeTweetImageExportOptions(
       getTweetImageExportOptions(tweetImageModifier),
@@ -39,7 +54,7 @@ export function createSettingsFormValues(modifiers: ModifierConfig[]): SettingsF
 }
 
 export function createEmptySettingsFormValues(): SettingsFormValues {
-  return createSettingsFormValues([])
+  return createSettingsFormValues([], defaultAppSettings.language)
 }
 
 export function createServiceFormValues(platformState: PlatformState): ServiceFormValues {
@@ -52,6 +67,8 @@ export function createServiceFormValues(platformState: PlatformState): ServiceFo
 
 export function normalizeSettingsFormValues(values: SettingsFormValues): SettingsFormValues {
   return {
+    language: normalizeAppLanguage(values.language),
+    appearance: normalizeAppAppearance(values.appearance),
     modifiers: values.modifiers,
     tweetImage: normalizeTweetImageExportOptions(values.tweetImage),
   }

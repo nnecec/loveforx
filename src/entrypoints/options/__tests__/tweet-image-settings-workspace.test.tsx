@@ -1,25 +1,26 @@
 import { render, screen } from '@testing-library/react'
 import { useForm } from 'react-hook-form'
 import { beforeAll, describe, expect, it } from 'vitest'
-import { SettingsPanel } from '@/entrypoints/options/app'
+import { GeneralPane } from '@/entrypoints/options/app'
+import { AppearanceToggle } from '@/entrypoints/options/appearance-toggle'
+import { OptionsHero } from '@/entrypoints/options/editorial-sections'
 import {
   createEmptySettingsFormValues,
   type SettingsFormValues,
 } from '@/entrypoints/options/form-values'
+import { getAppCopy } from '@/lib/copy'
 
-function TestSettingsPanel() {
+function TestGeneralPane() {
   const form = useForm<SettingsFormValues>({
     defaultValues: createEmptySettingsFormValues(),
   })
 
   return (
-    <SettingsPanel
+    <GeneralPane
+      copy={getAppCopy('en')}
       form={form}
-      externalChanged={false}
-      message={null}
+      language='en'
       tweetImagePreviewOptions={form.getValues('tweetImage')}
-      onSubmit={async () => undefined}
-      working={null}
     />
   )
 }
@@ -38,24 +39,67 @@ beforeAll(() => {
   })
 })
 
-describe('SettingsPanel tweet image workspace', () => {
-  it('renders the preview-first workspace with grouped controls', () => {
-    render(<TestSettingsPanel />)
+describe('Options general pane', () => {
+  it('renders the editorial hero with hero copy', () => {
+    const copy = getAppCopy('en')
 
-    expect(screen.getByTestId('tweet-image-settings-preview')).toBeInTheDocument()
-    expect(screen.getByTestId('tweet-image-settings-controls')).toBeInTheDocument()
-    expect(screen.getByTestId('tweet-image-theme-group')).toBeInTheDocument()
-    expect(screen.getByTestId('tweet-image-content-group')).toBeInTheDocument()
-    expect(screen.getByTestId('tweet-image-export-group')).toBeInTheDocument()
-    expect(screen.queryByText('布局控制')).not.toBeInTheDocument()
+    render(
+      <OptionsHero
+        eyebrow={copy.options.hero.eyebrow}
+        title={copy.options.hero.title}
+        description={copy.options.hero.description}
+        stats={[
+          { label: copy.options.hero.stats.enhancements, value: 3 },
+          { label: copy.options.hero.stats.imageThemes, value: copy.options.hero.stats.themeCount },
+          { label: copy.options.hero.stats.languages, value: copy.options.hero.stats.languageCount },
+        ]}
+      />,
+    )
+
+    expect(screen.getByTestId('options-hero')).toBeInTheDocument()
+    expect(screen.getByText(copy.options.hero.title)).toBeInTheDocument()
   })
 
-  it('shows the new content toggles and removes QR-specific controls', () => {
-    render(<TestSettingsPanel />)
+  it('renders language, modifier, and tweet image groups inside general', () => {
+    render(<TestGeneralPane />)
 
-    expect(screen.getAllByText('显示链接').length).toBeGreaterThan(0)
-    expect(screen.getAllByText('显示数据').length).toBeGreaterThan(0)
-    expect(screen.queryByText('显示二维码')).not.toBeInTheDocument()
-    expect(screen.queryByText(/二维码/i)).not.toBeInTheDocument()
+    expect(screen.getByTestId('general-settings-pane')).toBeInTheDocument()
+    expect(screen.getByTestId('general-language-group')).toBeInTheDocument()
+    expect(screen.getByTestId('general-modifiers-group')).toBeInTheDocument()
+    expect(screen.getByTestId('general-tweet-image-group')).toBeInTheDocument()
+    expect(screen.getByTestId('tweet-image-settings-preview')).toBeInTheDocument()
+  })
+
+  it('shows compact content controls and removes QR-specific controls', () => {
+    render(<TestGeneralPane />)
+
+    expect(screen.getAllByText('Show link').length).toBeGreaterThan(0)
+    expect(screen.getAllByText('Show metrics').length).toBeGreaterThan(0)
+    expect(screen.getAllByRole('switch', { name: 'Show link' }).length).toBeGreaterThan(0)
+    expect(screen.getAllByRole('switch', { name: 'Show metrics' }).length).toBeGreaterThan(0)
+    expect(screen.queryByText('Show QR code')).not.toBeInTheDocument()
+    expect(screen.queryByText(/QR code/i)).not.toBeInTheDocument()
+  })
+
+  it('renders the appearance select with options', () => {
+    const copy = getAppCopy('en')
+    render(
+      <AppearanceToggle
+        label={copy.options.appearanceLabel}
+        value='system'
+        options={[
+          { value: 'system', label: copy.options.appearanceOptions.system },
+          { value: 'light', label: copy.options.appearanceOptions.light },
+          { value: 'dark', label: copy.options.appearanceOptions.dark },
+        ]}
+        onChange={() => undefined}
+      />,
+    )
+
+    expect(screen.getByTestId('appearance-toggle')).toBeInTheDocument()
+    expect(screen.getByText(copy.options.appearanceOptions.system)).toBeInTheDocument()
+    expect(
+      screen.getByRole('combobox', { name: copy.options.appearanceLabel }),
+    ).toBeInTheDocument()
   })
 })

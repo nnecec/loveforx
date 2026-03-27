@@ -88,23 +88,18 @@ export function TweetImageSettingsPreview({
   return (
     <div
       data-testid='tweet-image-settings-preview'
-      className='overflow-hidden rounded-2xl bg-muted/20 p-3 sm:p-4'
+      className='rounded-xl border bg-card p-3 shadow-sm'
     >
-      <div className='overflow-hidden rounded-2xl border bg-[linear-gradient(135deg,rgba(15,23,42,0.9),rgba(30,41,59,0.85))] p-3 shadow-inner sm:p-5'>
-        <div
-          className='origin-top-left'
-          style={{
-            width: 920,
-            transform: 'scale(0.52)',
-            marginBottom: '-410px',
-          }}
-        >
-          <TweetImageCard
-            model={{
-              ...previewBaseModel,
-              options: normalizedOptions,
-            }}
-          />
+      <div className='overflow-hidden rounded-lg border bg-muted/30 p-2 sm:p-3'>
+        <div className='relative flex h-[22rem] w-full justify-center overflow-hidden sm:h-[26rem] xl:h-[31rem]'>
+          <div className='w-[920px] origin-top scale-[0.42] sm:scale-[0.5] xl:scale-[0.58]'>
+            <TweetImageCard
+              model={{
+                ...previewBaseModel,
+                options: normalizedOptions,
+              }}
+            />
+          </div>
         </div>
       </div>
     </div>
