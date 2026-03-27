@@ -1,63 +1,27 @@
-# Lovex
+# LoveForX
 
-Lovex is a WXT-based browser extension for X.com/Twitter. It improves the feed
-with focused page modifiers and provides an options page for managing those
-enhancements.
+LoveForX is a browser extension for X.com / Twitter that makes the timeline
+cleaner, easier to read, and faster to use.
 
-## Current Features
+[中文](./README.cn.md)
 
-- Hide Premium upsells
-- Hide promoted content
-- Auto-expand some collapsed tweet text
-- Add an article outline panel for long-form posts
-- Add a floating "scroll to top" action
-- Export tweets as styled images with configurable output options
+## Features
 
-## Project Structure
+- 👑 Hide Premium upsells to reduce noise in the feed and sidebar.
+- 🚫 Hide promoted posts to keep ads and recommendations out of the way.
+- 📖 Auto-expand collapsed text so you can read more with fewer clicks.
+- 🧭 Generate article outlines for long posts and structured threads.
+- ⬆️ Add a floating scroll-to-top button for faster navigation.
+- 🖼️ Export tweets as images for sharing, archiving, or reposting.
+- ⚡ Toggle enhancements quickly from the popup.
+- ⚙️ Adjust language, appearance, and tweet image defaults from the options
+  page.
 
-```text
-src/
-├── entrypoints/
-│   ├── background.ts
-│   ├── content.tsx
-│   ├── options/
-│   └── popup/
-├── components/
-│   ├── ui/
-│   └── tweet-image/
-└── lib/
-    ├── knowledge/
-    ├── modifiers/
-    ├── platform/
-    └── tweet-image/
-```
+## How To Use
 
-## Development
-
-```bash
-pnpm install
-pnpm dev
-```
-
-Useful commands:
-
-```bash
-pnpm compile
-pnpm test:unit
-pnpm build
-pnpm zip
-```
-
-## How It Works
-
-The content script starts a `ModRunner`, loads modifier config from
-`browser.storage.local`, and mounts enabled modifiers against matching X.com DOM
-nodes. The options page updates storage and notifies the active tab so modifier
-state can refresh without reloading the page.
-
-## Notes
-
-- The popup is intentionally minimal and only opens the options page.
-- `knowledge` and `service` areas are present in the options UI as placeholders
-  for future work.
-- Shared styling lives in `src/assets/global.css`.
+1. Install LoveForX in your browser and pin it to the toolbar.
+2. Open `https://x.com` or `https://twitter.com`.
+3. Click the extension icon to quickly turn enhancements on or off.
+4. Click the settings button in the popup to open the full options page.
+5. Update language, appearance, and tweet image defaults. Changes are saved
+   automatically.
