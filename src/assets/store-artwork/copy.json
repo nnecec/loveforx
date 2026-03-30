@@ -1,0 +1,53 @@
+{
+  "brand": {
+    "name": "LoveForX",
+    "tagline": "Make X cleaner, faster, easier.",
+    "support": "A lightweight browser extension for a calmer timeline, smoother reading, and export-ready tweets.",
+    "colors": {
+      "rose": "#FF4F6D",
+      "pink": "#FF7A8A",
+      "blush": "#FFE4EA",
+      "mist": "#FFF6F8",
+      "ink": "#1F1720",
+      "muted": "#7E5A64",
+      "white": "#FFFFFF",
+      "line": "#F7C8D1"
+    }
+  },
+  "promoTags": ["Cleaner", "Faster", "Easier"],
+  "assets": {
+    "chrome-promo-small": {
+      "size": [440, 280],
+      "type": "promo-small",
+      "headline": "Make X cleaner,\nfaster, easier.",
+      "support": ""
+    },
+    "chrome-promo-marquee": {
+      "size": [1400, 560],
+      "type": "promo-marquee",
+      "headline": "Make X\ncleaner, faster, easier.",
+      "support": "A lightweight browser extension that clears timeline noise, reduces reading friction, and makes tweets easier to keep and share."
+    },
+    "screenshot-cleaner": {
+      "size": [1280, 800],
+      "type": "screenshot",
+      "eyebrow": "Cleaner",
+      "headline": "Cleaner timeline.\nLess noise.",
+      "support": "Hide Premium prompts, promoted posts, and other distractions so the feed feels focused again."
+    },
+    "screenshot-faster": {
+      "size": [1280, 800],
+      "type": "screenshot",
+      "eyebrow": "Faster",
+      "headline": "Faster reading.\nFewer clicks.",
+      "support": "Expand more content automatically, skim long posts with an outline, and move through the timeline with less friction."
+    },
+    "screenshot-easier": {
+      "size": [1280, 800],
+      "type": "screenshot",
+      "eyebrow": "Easier",
+      "headline": "Easier sharing.\nReady to export.",
+      "support": "Turn tweets into image-ready assets for sharing, saving, or reusing outside the platform."
+    }
+  }
+}
