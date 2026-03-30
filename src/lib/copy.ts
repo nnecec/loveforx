@@ -131,7 +131,7 @@ export interface AppCopy {
 const copyByLanguage: Record<AppLanguage, AppCopy> = {
   en: {
     common: {
-      brand: 'Lovex',
+      brand: 'LoveForX',
       comingSoon: 'Coming soon',
       languageNames: {
         en: 'English',
@@ -296,7 +296,7 @@ const copyByLanguage: Record<AppLanguage, AppCopy> = {
   },
   zh: {
     common: {
-      brand: 'Lovex',
+      brand: 'LoveForX',
       comingSoon: '敬请期待',
       languageNames: {
         en: '英文',

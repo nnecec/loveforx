@@ -3,8 +3,8 @@ import type { PageModifier } from '../types'
 const LAYERS_SELECTOR = '#layers > div > div'
 const GROK_DRAWER_SELECTOR = '[data-testid="GrokDrawer"]'
 const INTERACTIVE_SELECTOR = 'button, a, [role="button"]'
-const WRAPPER_ATTR = 'data-lovex-scroll-to-top-wrapper'
-const CLONE_ATTR = 'data-lovex-scroll-to-top-clone'
+const WRAPPER_ATTR = 'data-loveforx-scroll-to-top-wrapper'
+const CLONE_ATTR = 'data-loveforx-scroll-to-top-clone'
 const LABEL = '返回顶部'
 const SYNC_DEBOUNCE_MS = 80
 const WRAPPER_STYLE = [

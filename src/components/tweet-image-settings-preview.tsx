@@ -44,8 +44,8 @@ const previewBaseModel: Omit<TweetImageRenderModel, 'options'> = {
         { type: 'text', text: '完整方案见 ' },
         {
           type: 'link',
-          text: 'lovex.design/snapshot',
-          href: 'https://lovex.design/snapshot',
+          text: 'loveforx.design/snapshot',
+          href: 'https://loveforx.design/snapshot',
         },
       ],
     ],

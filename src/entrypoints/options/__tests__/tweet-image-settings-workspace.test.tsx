@@ -1,6 +1,6 @@
-import { render, screen } from '@testing-library/react'
+import { cleanup, render, screen } from '@testing-library/react'
+import { afterEach, beforeAll, describe, expect, it } from 'vitest'
 import { useForm } from 'react-hook-form'
-import { beforeAll, describe, expect, it } from 'vitest'
 import { GeneralPane } from '@/entrypoints/options/app'
 import { AppearanceToggle } from '@/entrypoints/options/appearance-toggle'
 import { OptionsHero } from '@/entrypoints/options/editorial-sections'
@@ -9,10 +9,33 @@ import {
   type SettingsFormValues,
 } from '@/entrypoints/options/form-values'
 import { getAppCopy } from '@/lib/copy'
+import { modifierDefinitions } from '@/lib/modifiers/catalog'
 
 function TestGeneralPane() {
   const form = useForm<SettingsFormValues>({
     defaultValues: createEmptySettingsFormValues(),
+  })
+
+  return (
+    <GeneralPane
+      copy={getAppCopy('en')}
+      form={form}
+      language='en'
+      tweetImagePreviewOptions={form.getValues('tweetImage')}
+    />
+  )
+}
+
+function HiddenTweetImageWorkspaceGeneralPane() {
+  const defaultValues = createEmptySettingsFormValues()
+  const form = useForm<SettingsFormValues>({
+    defaultValues: {
+      ...defaultValues,
+      tweetImage: {
+        ...defaultValues.tweetImage,
+        showButton: false,
+      },
+    },
   })
 
   return (
@@ -39,7 +62,20 @@ beforeAll(() => {
   })
 })
 
+afterEach(() => {
+  cleanup()
+})
+
 describe('Options general pane', () => {
+  it('uses enabled defaults for all browser enhancements and the image button', () => {
+    const values = createEmptySettingsFormValues()
+
+    expect(
+      modifierDefinitions.every(definition => values.modifiers[definition.id] === true),
+    ).toBe(true)
+    expect(values.tweetImage.showButton).toBe(true)
+  })
+
   it('renders the editorial hero with hero copy', () => {
     const copy = getAppCopy('en')
 
@@ -57,7 +93,7 @@ describe('Options general pane', () => {
     )
 
     expect(screen.getByTestId('options-hero')).toBeInTheDocument()
-    expect(screen.getByText(copy.options.hero.title)).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: copy.options.hero.title })).toBeInTheDocument()
   })
 
   it('renders language, modifier, and tweet image groups inside general', () => {
@@ -79,6 +115,14 @@ describe('Options general pane', () => {
     expect(screen.getAllByRole('switch', { name: 'Show metrics' }).length).toBeGreaterThan(0)
     expect(screen.queryByText('Show QR code')).not.toBeInTheDocument()
     expect(screen.queryByText(/QR code/i)).not.toBeInTheDocument()
+  })
+
+  it('hides tweet image settings controls and preview when the button is disabled', () => {
+    render(<HiddenTweetImageWorkspaceGeneralPane />)
+
+    expect(screen.getByTestId('general-tweet-image-group')).toBeInTheDocument()
+    expect(screen.queryByTestId('tweet-image-settings-controls')).not.toBeInTheDocument()
+    expect(screen.queryByTestId('tweet-image-settings-preview')).not.toBeInTheDocument()
   })
 
   it('renders the appearance select with options', () => {

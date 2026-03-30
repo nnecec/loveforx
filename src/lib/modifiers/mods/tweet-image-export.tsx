@@ -26,7 +26,7 @@ import { TWEET_IMAGE_EXPORT_MODIFIER_ID } from '@/lib/tweet-image/types'
 import type { PageModifier } from '../types'
 
 const ACTION_GROUP_SELECTOR = '[role="group"]'
-const HOST_MARKER = 'data-lovex-tweet-image-export'
+const HOST_MARKER = 'data-loveforx-tweet-image-export'
 
 const mountedRoots = new Map<
   HTMLElement,
@@ -133,7 +133,7 @@ function TweetImageButtonMount({ tweetElement }: { tweetElement: HTMLElement }) 
       setStatus('ready')
       return result
     } catch (error) {
-      console.error('[Lovex] Tweet image generation failed:', error)
+      console.error('[LoveForX] Tweet image generation failed:', error)
       setTransientStatus('failed')
       throw error
     }
@@ -150,7 +150,7 @@ function TweetImageButtonMount({ tweetElement }: { tweetElement: HTMLElement }) 
               downloadTweetImageBlob(result.blob, result.filename)
             })
             .catch(error => {
-              console.error('[Lovex] Tweet image download failed:', error)
+              console.error('[LoveForX] Tweet image download failed:', error)
               setTransientStatus('failed')
             })
           return
@@ -161,7 +161,7 @@ function TweetImageButtonMount({ tweetElement }: { tweetElement: HTMLElement }) 
             const result = await ensureResult()
             await copyTweetImageBlob(result.blob)
           } catch (error) {
-            console.error('[Lovex] Tweet image copy failed:', error)
+            console.error('[LoveForX] Tweet image copy failed:', error)
             setTransientStatus('failed')
           }
         })()

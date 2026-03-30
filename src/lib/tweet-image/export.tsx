@@ -50,7 +50,7 @@ export async function renderTweetImageBlob(
       let attempts = 0
 
       const poll = () => {
-        const node = rootElement.querySelector<HTMLElement>('[data-lovex-tweet-image-card="true"]')
+        const node = rootElement.querySelector<HTMLElement>('[data-loveforx-tweet-image-card="true"]')
         if (node) {
           resolve(node)
           return

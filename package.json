@@ -1,8 +1,8 @@
 {
-  "name": "lovex",
-  "version": "0.0.0",
+  "name": "loveforx",
+  "version": "0.0.1",
   "private": true,
-  "description": "Lovex enhances your X.com experience",
+  "description": "LoveForX enhances your X.com experience",
   "type": "module",
   "scripts": {
     "build": "wxt build",
@@ -30,7 +30,7 @@
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "html-to-image": "^1.11.13",
-    "lucide-react": "^1.6.0",
+    "lucide-react": "^1.7.0",
     "qrcode": "^1.5.4",
     "radix-ui": "^1.4.3",
     "react": "^19.2.4",
@@ -50,7 +50,7 @@
     "oxfmt": "^0.42.0",
     "oxlint": "^1.57.0",
     "typescript": "^6.0.2",
-    "vitest": "^4.1.1",
+    "vitest": "^4.1.2",
     "wxt": "^0.20.20"
   }
 }

@@ -36,7 +36,7 @@ export const modifierDefinitions: ModifierDefinition[] = [
     id: 'auto-expand',
     name: '自动展开',
     description: '自动展开部分折叠内容，减少额外点击。',
-    defaultEnabled: false,
+    defaultEnabled: true,
     mod: autoExpand,
   },
   {

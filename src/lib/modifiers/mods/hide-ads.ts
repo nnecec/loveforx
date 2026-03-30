@@ -6,7 +6,7 @@ let styleElement: HTMLStyleElement | null = null
 let observer: MutationObserver | null = null
 let scanTimer: number | null = null
 
-const HIDDEN_AD_ATTR = 'data-lovex-hidden-ad'
+const HIDDEN_AD_ATTR = 'data-loveforx-hidden-ad'
 const FEED_CELL_SELECTOR = '[data-testid="primaryColumn"] [data-testid="cellInnerDiv"]'
 const PROMOTED_MARKER_SELECTOR = [
   '[data-testid="tweetPromotedIndicator"]',

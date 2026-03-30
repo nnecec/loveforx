@@ -166,6 +166,7 @@ export function GeneralPane({
     () => normalizeTweetImageExportOptions(tweetImagePreviewOptions),
     [tweetImagePreviewOptions],
   );
+  const shouldShowTweetImageWorkspace = normalizedPreviewOptions.showButton;
   const themeOptions = useMemo(() => createThemeOptions(copy), [copy]);
   const textSizeOptions = useMemo(() => createTextSizeOptions(copy), [copy]);
   const actionOptions = useMemo(() => createActionOptions(copy), [copy]);
@@ -236,10 +237,14 @@ export function GeneralPane({
                     control={form.control}
                     name={`modifiers.${modifier.id}` as const}
                     render={({ field, fieldState }) => {
+                      const labelId = `${field.name}-label`;
+
                       return (
                         <Field orientation="horizontal" data-invalid={fieldState.invalid}>
                           <FieldContent>
-                            <FieldLabel htmlFor={field.name}>{modifierCopy.name}</FieldLabel>
+                            <FieldLabel id={labelId} htmlFor={field.name}>
+                              {modifierCopy.name}
+                            </FieldLabel>
                             <FieldDescription>{modifierCopy.description}</FieldDescription>
                             {fieldState.invalid ? <FieldError errors={[fieldState.error]} /> : null}
                           </FieldContent>
@@ -248,6 +253,7 @@ export function GeneralPane({
                             name={field.name}
                             checked={Boolean(field.value)}
                             onCheckedChange={field.onChange}
+                            aria-labelledby={labelId}
                             aria-invalid={fieldState.invalid}
                           />
                         </Field>
@@ -270,10 +276,14 @@ export function GeneralPane({
               control={form.control}
               name="tweetImage.showButton"
               render={({ field, fieldState }) => {
+                const labelId = `${field.name}-label`;
+
                 return (
                   <Field orientation="horizontal" data-invalid={fieldState.invalid}>
                     <FieldContent>
-                      <FieldLabel htmlFor={field.name}> {copy.tweetImage.showButton}</FieldLabel>
+                      <FieldLabel id={labelId} htmlFor={field.name}>
+                        {copy.tweetImage.showButton}
+                      </FieldLabel>
                       {fieldState.invalid ? <FieldError errors={[fieldState.error]} /> : null}
                     </FieldContent>
                     <Switch
@@ -281,6 +291,7 @@ export function GeneralPane({
                       name={field.name}
                       checked={Boolean(field.value)}
                       onCheckedChange={field.onChange}
+                      aria-labelledby={labelId}
                       aria-invalid={fieldState.invalid}
                     />
                   </Field>
@@ -289,141 +300,153 @@ export function GeneralPane({
             />
           </CardAction>
         </CardHeader>
-        <CardContent className="grid gap-5 xl:grid-cols-[minmax(220px,260px)_minmax(0,1fr)] xl:items-start">
-          <FieldSet data-testid="tweet-image-settings-controls">
-            <FieldLegend className="sr-only">{copy.options.tweetImageSectionTitle}</FieldLegend>
-            <FieldGroup className="overflow-hidden bg-background">
-              <Controller
-                control={form.control}
-                name="tweetImage.themePresetId"
-                render={({ field, fieldState }) => (
-                  <Field orientation="responsive" data-invalid={fieldState.invalid}>
-                    <FieldContent>
-                      <FieldLabel htmlFor={field.name}>{copy.tweetImage.themeTitle}</FieldLabel>
-                      {fieldState.invalid ? <FieldError errors={[fieldState.error]} /> : null}
-                    </FieldContent>
-                    <Select name={field.name} value={field.value} onValueChange={field.onChange}>
-                      <SelectTrigger id={field.name} aria-invalid={fieldState.invalid}>
-                        <SelectValue />
-                      </SelectTrigger>
-                      <SelectContent>
-                        <SelectGroup>
-                          {themeOptions.map((option) => (
-                            <SelectItem key={option.value} value={option.value}>
-                              {option.label}
-                            </SelectItem>
-                          ))}
-                        </SelectGroup>
-                      </SelectContent>
-                    </Select>
-                  </Field>
-                )}
-              />
-
-              <Controller
-                control={form.control}
-                name="tweetImage.showMetrics"
-                render={({ field, fieldState }) => {
-                  return (
-                    <Field orientation="horizontal" data-invalid={fieldState.invalid}>
+        {shouldShowTweetImageWorkspace ? (
+          <CardContent className="grid gap-5 xl:grid-cols-[minmax(220px,260px)_minmax(0,1fr)] xl:items-start">
+            <FieldSet data-testid="tweet-image-settings-controls">
+              <FieldLegend className="sr-only">{copy.options.tweetImageSectionTitle}</FieldLegend>
+              <FieldGroup className="overflow-hidden bg-background">
+                <Controller
+                  control={form.control}
+                  name="tweetImage.themePresetId"
+                  render={({ field, fieldState }) => (
+                    <Field orientation="responsive" data-invalid={fieldState.invalid}>
                       <FieldContent>
-                        <FieldLabel htmlFor={field.name}> {copy.tweetImage.showMetrics}</FieldLabel>
+                        <FieldLabel htmlFor={field.name}>{copy.tweetImage.themeTitle}</FieldLabel>
                         {fieldState.invalid ? <FieldError errors={[fieldState.error]} /> : null}
                       </FieldContent>
-                      <Switch
-                        id={field.name}
-                        name={field.name}
-                        checked={Boolean(field.value)}
-                        onCheckedChange={field.onChange}
-                        aria-invalid={fieldState.invalid}
-                      />
+                      <Select name={field.name} value={field.value} onValueChange={field.onChange}>
+                        <SelectTrigger id={field.name} aria-invalid={fieldState.invalid}>
+                          <SelectValue />
+                        </SelectTrigger>
+                        <SelectContent>
+                          <SelectGroup>
+                            {themeOptions.map((option) => (
+                              <SelectItem key={option.value} value={option.value}>
+                                {option.label}
+                              </SelectItem>
+                            ))}
+                          </SelectGroup>
+                        </SelectContent>
+                      </Select>
                     </Field>
-                  );
-                }}
-              />
+                  )}
+                />
 
-              <Controller
-                control={form.control}
-                name="tweetImage.showLink"
-                render={({ field, fieldState }) => {
-                  return (
+                <Controller
+                  control={form.control}
+                  name="tweetImage.showMetrics"
+                  render={({ field, fieldState }) => {
+                    const labelId = `${field.name}-label`;
+
+                    return (
+                      <Field orientation="horizontal" data-invalid={fieldState.invalid}>
+                        <FieldContent>
+                          <FieldLabel id={labelId} htmlFor={field.name}>
+                            {copy.tweetImage.showMetrics}
+                          </FieldLabel>
+                          {fieldState.invalid ? <FieldError errors={[fieldState.error]} /> : null}
+                        </FieldContent>
+                        <Switch
+                          id={field.name}
+                          name={field.name}
+                          checked={Boolean(field.value)}
+                          onCheckedChange={field.onChange}
+                          aria-labelledby={labelId}
+                          aria-invalid={fieldState.invalid}
+                        />
+                      </Field>
+                    );
+                  }}
+                />
+
+                <Controller
+                  control={form.control}
+                  name="tweetImage.showLink"
+                  render={({ field, fieldState }) => {
+                    const labelId = `${field.name}-label`;
+
+                    return (
+                      <Field orientation="horizontal" data-invalid={fieldState.invalid}>
+                        <FieldContent>
+                          <FieldLabel id={labelId} htmlFor={field.name}>
+                            {copy.tweetImage.showLink}
+                          </FieldLabel>
+                          {fieldState.invalid ? <FieldError errors={[fieldState.error]} /> : null}
+                        </FieldContent>
+                        <Switch
+                          id={field.name}
+                          name={field.name}
+                          checked={Boolean(field.value)}
+                          onCheckedChange={field.onChange}
+                          aria-labelledby={labelId}
+                          aria-invalid={fieldState.invalid}
+                        />
+                      </Field>
+                    );
+                  }}
+                />
+
+                <Controller
+                  control={form.control}
+                  name="tweetImage.textSize"
+                  render={({ field, fieldState }) => (
                     <Field orientation="horizontal" data-invalid={fieldState.invalid}>
                       <FieldContent>
-                        <FieldLabel htmlFor={field.name}> {copy.tweetImage.showLink}</FieldLabel>
+                        <FieldLabel htmlFor={field.name}>{copy.tweetImage.textSize}</FieldLabel>
                         {fieldState.invalid ? <FieldError errors={[fieldState.error]} /> : null}
                       </FieldContent>
-                      <Switch
-                        id={field.name}
-                        name={field.name}
-                        checked={Boolean(field.value)}
-                        onCheckedChange={field.onChange}
-                        aria-invalid={fieldState.invalid}
-                      />
+                      <Select name={field.name} value={field.value} onValueChange={field.onChange}>
+                        <SelectTrigger id={field.name} aria-invalid={fieldState.invalid}>
+                          <SelectValue />
+                        </SelectTrigger>
+                        <SelectContent>
+                          <SelectGroup>
+                            {textSizeOptions.map((option) => (
+                              <SelectItem key={option.value} value={option.value}>
+                                {option.label}
+                              </SelectItem>
+                            ))}
+                          </SelectGroup>
+                        </SelectContent>
+                      </Select>
                     </Field>
-                  );
-                }}
-              />
+                  )}
+                />
 
-              <Controller
-                control={form.control}
-                name="tweetImage.textSize"
-                render={({ field, fieldState }) => (
-                  <Field orientation="horizontal" data-invalid={fieldState.invalid}>
-                    <FieldContent>
-                      <FieldLabel htmlFor={field.name}>{copy.tweetImage.textSize}</FieldLabel>
-                      {fieldState.invalid ? <FieldError errors={[fieldState.error]} /> : null}
-                    </FieldContent>
-                    <Select name={field.name} value={field.value} onValueChange={field.onChange}>
-                      <SelectTrigger id={field.name} aria-invalid={fieldState.invalid}>
-                        <SelectValue />
-                      </SelectTrigger>
-                      <SelectContent>
-                        <SelectGroup>
-                          {textSizeOptions.map((option) => (
-                            <SelectItem key={option.value} value={option.value}>
-                              {option.label}
-                            </SelectItem>
-                          ))}
-                        </SelectGroup>
-                      </SelectContent>
-                    </Select>
-                  </Field>
-                )}
-              />
+                <Controller
+                  control={form.control}
+                  name="tweetImage.defaultAction"
+                  render={({ field, fieldState }) => (
+                    <Field orientation="horizontal" data-invalid={fieldState.invalid}>
+                      <FieldContent>
+                        <FieldLabel htmlFor={field.name}>{copy.tweetImage.defaultAction}</FieldLabel>
+                        {fieldState.invalid ? <FieldError errors={[fieldState.error]} /> : null}
+                      </FieldContent>
+                      <Select name={field.name} value={field.value} onValueChange={field.onChange}>
+                        <SelectTrigger id={field.name} aria-invalid={fieldState.invalid}>
+                          <SelectValue />
+                        </SelectTrigger>
+                        <SelectContent>
+                          <SelectGroup>
+                            {actionOptions.map((option) => (
+                              <SelectItem key={option.value} value={option.value}>
+                                {option.label}
+                              </SelectItem>
+                            ))}
+                          </SelectGroup>
+                        </SelectContent>
+                      </Select>
+                    </Field>
+                  )}
+                />
+              </FieldGroup>
+            </FieldSet>
 
-              <Controller
-                control={form.control}
-                name="tweetImage.defaultAction"
-                render={({ field, fieldState }) => (
-                  <Field orientation="horizontal" data-invalid={fieldState.invalid}>
-                    <FieldContent>
-                      <FieldLabel htmlFor={field.name}>{copy.tweetImage.defaultAction}</FieldLabel>
-                      {fieldState.invalid ? <FieldError errors={[fieldState.error]} /> : null}
-                    </FieldContent>
-                    <Select name={field.name} value={field.value} onValueChange={field.onChange}>
-                      <SelectTrigger id={field.name} aria-invalid={fieldState.invalid}>
-                        <SelectValue />
-                      </SelectTrigger>
-                      <SelectContent>
-                        <SelectGroup>
-                          {actionOptions.map((option) => (
-                            <SelectItem key={option.value} value={option.value}>
-                              {option.label}
-                            </SelectItem>
-                          ))}
-                        </SelectGroup>
-                      </SelectContent>
-                    </Select>
-                  </Field>
-                )}
-              />
-            </FieldGroup>
-          </FieldSet>
-
-          <div className="min-w-0 xl:sticky xl:top-6 xl:self-start">
-            <TweetImageSettingsPreview options={normalizedPreviewOptions} />
-          </div>
-        </CardContent>
+            <div className="min-w-0 xl:sticky xl:top-6 xl:self-start">
+              <TweetImageSettingsPreview options={normalizedPreviewOptions} />
+            </div>
+          </CardContent>
+        ) : null}
       </Card>
     </div>
   );

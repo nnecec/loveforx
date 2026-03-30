@@ -21,9 +21,9 @@ export function NativeCard({
 }: NativeCardProps) {
   return (
     <article
-      data-lovex-tweet-image-card='true'
+      data-loveforx-tweet-image-card='true'
       data-testid='tweet-image-native-card'
-      data-lovex-theme-family='native'
+      data-loveforx-theme-family='native'
       style={{
         width: 920,
         borderRadius: 34,

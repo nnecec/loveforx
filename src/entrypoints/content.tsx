@@ -28,7 +28,7 @@ export default defineContentScript({
   runAt: 'document_start',
   allFrames: true,
   async main(ctx) {
-    console.log('[Lovex] Starting...')
+    console.log('[LoveForX] Starting...')
 
     // 加载配置并启动 modifiers
     const modifiers = await config.getModifiers()

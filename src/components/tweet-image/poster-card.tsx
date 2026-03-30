@@ -21,9 +21,9 @@ export function PosterCard({
 }: PosterCardProps) {
   return (
     <article
-      data-lovex-tweet-image-card='true'
+      data-loveforx-tweet-image-card='true'
       data-testid='tweet-image-poster-card'
-      data-lovex-theme-family='poster'
+      data-loveforx-theme-family='poster'
       style={{
         width: 920,
         borderRadius: 40,

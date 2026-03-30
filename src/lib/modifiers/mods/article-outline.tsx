@@ -8,10 +8,10 @@ import type { PageModifier } from '../types'
 
 const STATUS_PATH_REGEX = /\/status\/(\d+)/
 const ARTICLE_PATH_REGEX = /\/(?:i\/articles|article)\/([^/?#]+)/
-const OUTLINE_HOST_CLASS = 'lovex-article-outline-host'
-const OUTLINE_ID_PREFIX = 'lovex-article-outline-'
-const NAVIGATION_EVENT = 'lovex:navigation'
-const THEME_SYNC_EVENT = 'lovex:theme-sync'
+const OUTLINE_HOST_CLASS = 'loveforx-article-outline-host'
+const OUTLINE_ID_PREFIX = 'loveforx-article-outline-'
+const NAVIGATION_EVENT = 'loveforx:navigation'
+const THEME_SYNC_EVENT = 'loveforx:theme-sync'
 const ARTICLE_TITLE_SELECTOR = '[data-testid="twitter-article-title"]'
 const LONGFORM_HEADER_ONE_SELECTOR = '[class*="longform-header-one"]'
 const LONGFORM_HEADER_TWO_SELECTOR = '[class*="longform-header-two"]'
@@ -134,13 +134,13 @@ function applyThemeVariables(host: HTMLDivElement, isDark: boolean) {
 
 function cleanupManagedHeadingTargets() {
   const managedTargets = document.querySelectorAll<HTMLElement>(
-    '[data-lovex-outline-managed="true"]',
+    '[data-loveforx-outline-managed="true"]',
   )
 
   managedTargets.forEach(target => {
     target.removeAttribute('id')
     target.style.scrollMarginTop = ''
-    delete target.dataset.lovexOutlineManaged
+    delete target.dataset.loveforxOutlineManaged
   })
 }
 
@@ -229,7 +229,7 @@ function getManagedHeadingId(
 
   if (!existingId || existingId.startsWith(OUTLINE_ID_PREFIX)) {
     heading.id = managedId
-    heading.dataset.lovexOutlineManaged = 'true'
+    heading.dataset.loveforxOutlineManaged = 'true'
     heading.style.scrollMarginTop = '96px'
     return managedId
   }

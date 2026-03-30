@@ -12,7 +12,7 @@ const baseModel: TweetImageRenderModel = {
   avatarUrl: '',
   qrCodeDataUrl: '',
   original: {
-    lines: [[{ type: 'text', text: 'Hello world from Lovex' }]],
+    lines: [[{ type: 'text', text: 'Hello world from LoveForX' }]],
   },
   translation: null,
   media: [],
