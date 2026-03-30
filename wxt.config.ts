@@ -8,7 +8,7 @@ export default defineConfig({
   manifest: {
     name: 'LoveForX',
     description: 'LoveForX enhances your X.com experience',
-    permissions: ['storage', 'tabs'],
+    permissions: ['storage'],
     host_permissions: ['https://x.com/*', 'https://twitter.com/*'],
   },
   vite: () => ({
